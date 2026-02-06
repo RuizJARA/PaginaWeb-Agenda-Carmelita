@@ -1,0 +1,56 @@
+'use client'
+
+import React from 'react'
+import Image from 'next/image'
+import { Button } from '../components/ui/Button'
+import { WHATSAPP_URL } from '../lib/constants'
+
+export default function SalonPage() {
+  const handleReserve = () => {
+    const message = encodeURIComponent('Hola, me gustaría reservar el salón de eventos')
+    window.open(`${WHATSAPP_URL}?text=${message}`, '_blank', 'noopener,noreferrer')
+  }
+
+  return (
+    <div className="min-h-screen bg-primary-beige flex items-center justify-center p-4">
+      <div className="max-w-4xl w-full bg-white rounded-lg shadow-2xl overflow-hidden">
+        {/* Image Header */}
+        <div className="relative w-full h-[400px] md:h-[500px]">
+          <Image
+            src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&q=80"
+            alt="Salón de eventos"
+            fill
+            priority
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 1200px"
+          />
+        </div>
+
+        {/* Content */}
+        <div className="p-8 md:p-12">
+          {/* Title */}
+          <h1 className="text-4xl md:text-5xl font-heading font-bold text-primary-brown text-center mb-6">
+            Salón de Eventos
+          </h1>
+
+          {/* Subtitle */}
+          <p className="text-lg md:text-xl text-primary-brown/90 leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+            Adecuado para fiestas y reuniones familiares, incluye parrilla para asados y múltiples mesas con sus respectivas sillas. El salón de eventos cuenta con una capacidad máxima de <strong>80 personas</strong>.
+          </p>
+
+          {/* Reserve Button with enhanced effect */}
+          <div className="text-center">
+            <Button
+              onClick={handleReserve}
+              variant="primary"
+              size="lg"
+              className="bg-red-600 hover:bg-red-700 text-white px-16 py-5 text-xl font-bold shadow-lg hover:shadow-2xl transform hover:scale-110 transition-all duration-300 animate-pulse"
+            >
+              Reservar ahora
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
